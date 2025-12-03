@@ -20,7 +20,7 @@ class ConversorCambio:
         # --- [ZONA DE ERRO IDENTIFICADA] ---
         # O desenvolvedor júnior aplicou a lógica inversa.
         # Se 1 Dólar custa 5 Reais, para saber quantos dólares eu compro com X Reais?
-        valor_em_dolares = valor_em_reais * self.taxa_dolar
+        valor_em_dolares = valor_em_reais / self.taxa_dolar
         
         return round(valor_em_dolares, 2)
 

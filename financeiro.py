@@ -24,12 +24,18 @@ class ProcessadorPagamento:
         # BUG: O sistema calcula juros compostos mesmo se for 'vista' se houver flag de atraso
         # ou, pior, está aplicando uma lógica padrão que afeta o valor base incorretamente.
         
+
+
         juros = 0
         multa = 0
         
         if dias_atraso > 0:
             juros = valor_original * ((1 + self.taxa_juros_diaria) ** dias_atraso) - valor_original
         
+        if tipo_pagamento == 'vista':
+            valor_total = valor_original
+            return round(valor_total, 2)
+
         if tipo_pagamento == 'credito':
             multa = valor_original * self.taxa_fixa_credito
 
